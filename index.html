@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Ventas e Inventario</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Font Awesome (versión Free confiable) -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+
+  <style>
+    body::before {
+      content: "Profe Diego Fdo Echeverri P";
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-60%);
+      font-size: 40px;
+      color: rgba(0, 0, 0, 0.11);
+      z-index: 0;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ENCABEZADO -->
+<div class="header-card">
+  <img src="logo-aula-diego.png" alt="Logo Aula de Diego" />
+  <div class="header-text">
+    <h1>Sistema de Ventas e Inventario</h1>
+    <h2>Información de la Empresa</h2>
+  </div>
+</div>
+
+<!-- FORMULARIO DE EMPRESA -->
+<form id="empresaForm" class="container">
+  <div class="form-group">
+    <label for="empresaNombre">Nombre de la Empresa:</label>
+    <input type="text" id="empresaNombre" required>
+  </div>
+  <div class="form-group">
+    <label for="empresaNit">NIT:</label>
+    <input type="text" id="empresaNit" required>
+  </div>
+  <div class="form-group">
+    <label for="empresaTelefono">Teléfono:</label>
+    <input type="text" id="empresaTelefono" required>
+  </div>
+  <div class="form-group">
+    <label for="empresaCorreo">Correo Electrónico:</label>
+    <input type="email" id="empresaCorreo" required>
+  </div>
+  <div class="form-group">
+    <label for="empresaDirector">Director Responsable:</label>
+    <input type="text" id="empresaDirector" required>
+  </div>
+  <div class="form-group">
+    <label for="empresaDireccion">Dirección:</label>
+    <input type="text" id="empresaDireccion" required>
+  </div>
+  <div class="form-actions">
+    <button type="submit" class="btn-save">Guardar Empresa</button>
+    <button type="button" class="btn-clear" onclick="borrarEmpresa()">Borrar</button>
+  </div>
+</form>
+
+<!-- SECCIONES DE MENÚ -->
+<div class="sections">
+
+  <!-- Gestión de terceros -->
+  <div class="section-card">
+    <h3 class="section-title">Gestión de terceros</h3>
+    <div class="btn-grid">
+      <a class="app-btn" href="proveedores.html">
+        <i class="fa-solid fa-truck"></i> Proveedores
+      </a>
+      <a class="app-btn" href="clientes.html">
+        <i class="fa-solid fa-id-card"></i> Clientes
+      </a>
+    </div>
+  </div>
+
+  <!-- Movimientos -->
+  <div class="section-card">
+    <h3 class="section-title">Movimientos</h3>
+    <div class="btn-grid">
+      <a class="app-btn" href="compras.html">
+        <i class="fa-solid fa-cart-shopping"></i> Compras
+      </a>
+      <a class="app-btn" href="entradas.html">
+        <i class="fa-solid fa-boxes-stacked"></i> Entradas
+      </a>
+      <a class="app-btn" href="ventas.html">
+        <i class="fa-solid fa-hand-holding-dollar"></i> Ventas
+      </a>
+      <a class="app-btn" href="salidas.html">
+        <i class="fa-solid fa-dolly"></i> Salidas
+      </a>
+      <a class="app-btn" href="devoluciones.html">
+        <i class="fa-solid fa-rotate-left"></i> Devoluciones
+      </a>
+      <a class="app-btn" href="entradas_otros_conceptos_completo.html">
+        <i class="fa-solid fa-boxes-stacked"></i> Entradas por otros conceptos
+      </a>
+    </div>
+  </div>
+
+  <!-- Soporte y control -->
+  <div class="section-card">
+    <h3 class="section-title">Soporte y control</h3>
+    <div class="btn-grid">
+      <a class="app-btn" href="productos.html">
+        <i class="fa-solid fa-capsules"></i> Productos
+      </a>
+      <a class="app-btn" href="inventario.html">
+        <i class="fa-solid fa-warehouse"></i> Inventario
+      </a>
+      <a class="app-btn" href="temperatura.html">
+        <i class="fa-solid fa-temperature-half"></i> Factores ambientales
+      </a>
+      <a class="app-btn" href="https://formulasmedicas.tiiny.site/" target="_blank">
+        <i class="fa-solid fa-prescription-bottle-medical"></i> Fórmulas Médicas
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- BOTÓN DE BORRAR TODO -->
+<div class="danger-wrap">
+  <button class="btn-danger" onclick="borrarTodosMovimientos()">Borrar TODOS los movimientos</button>
+</div>
+
+<script>
+  const empresaKey = "empresaInfo";
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const empresaData = localStorage.getItem(empresaKey);
+    if (empresaData) {
+      const empresa = JSON.parse(empresaData);
+      document.getElementById('empresaNombre').value = empresa.nombre || "";
+      document.getElementById('empresaNit').value = empresa.nit || "";
+      document.getElementById('empresaTelefono').value = empresa.telefono || "";
+      document.getElementById('empresaCorreo').value = empresa.correo || "";
+      document.getElementById('empresaDirector').value = empresa.director || "";
+      document.getElementById('empresaDireccion').value = empresa.direccion || "";
+    }
+  });
+
+  document.getElementById('empresaForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const empresa = {
+      nombre: document.getElementById('empresaNombre').value.trim(),
+      nit: document.getElementById('empresaNit').value.trim(),
+      telefono: document.getElementById('empresaTelefono').value.trim(),
+      correo: document.getElementById('empresaCorreo').value.trim(),
+      director: document.getElementById('empresaDirector').value.trim(),
+      direccion: document.getElementById('empresaDireccion').value.trim()
+    };
+    localStorage.setItem(empresaKey, JSON.stringify(empresa));
+    alert('Información de la empresa guardada.');
+  });
+
+  function borrarEmpresa() {
+    if (confirm("¿Estás seguro de borrar la información de la empresa?")) {
+      localStorage.removeItem(empresaKey);
+      document.getElementById('empresaForm').reset();
+      alert("Información de la empresa borrada. Ahora puedes ingresar datos nuevos.");
+    }
+  }
+
+  function borrarTodosMovimientos() {
+    const pass = prompt("Ingrese la clave para borrar todos los movimientos:");
+    if (pass === "sena") {
+      localStorage.clear();
+      alert("Se han borrado todos los movimientos y datos principales.");
+    } else {
+      alert("Clave incorrecta. No se borró nada.");
+    }
+  }
+</script>
+
+<!-- SNIPPET DE CHATBASE (burbuja de IA) -->
+<script>
+  (function(){
+    if(!window.chatbase || window.chatbase("getState") !== "initialized"){
+      window.chatbase = (...args) => {
+        if(!window.chatbase.q){ window.chatbase.q = [] }
+        window.chatbase.q.push(args)
+      };
+      window.chatbase = new Proxy(window.chatbase, {
+        get(target, prop){
+          if(prop === "q"){ return target.q }
+          return (...args) => target(prop, ...args)
+        }
+      })
+    }
+    const onLoad = function(){
+      const script = document.createElement("script");
+      script.src = "https://www.chatbase.co/embed.min.js";
+      script.id = "6MkiTjm1OJSXymGZWHhJW";
+      script.domain = "www.chatbase.co";
+      document.body.appendChild(script)
+    };
+    if(document.readyState === "complete"){
+      onLoad()
+    } else {
+      window.addEventListener("load", onLoad)
+    }
+  })();
+</script>
+
+</body>
+</html>
